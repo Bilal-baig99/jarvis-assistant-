@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<title>JARVIS | Personal Command Centre</title>
+<style>
+:root{--bg:#050b14;--panel:#0b1726;--panel2:#0e2032;--line:rgba(93,190,255,.2);--cyan:#55d8ff;--blue:#318dff;--muted:#8aa4ba;--white:#eaf7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#12385b 0,#07111f 48%,#03070d 100%);color:var(--white);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:980px;margin:auto;padding:22px 16px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{letter-spacing:.28em;font-size:12px;color:var(--cyan);font-weight:700}.status{font-size:11px;color:#8fe9d3;border:1px solid rgba(143,233,211,.3);padding:7px 10px;border-radius:30px}
+.hero{text-align:center;padding:28px 0 24px}.eyebrow{font-size:11px;letter-spacing:.25em;color:var(--muted)}h1{font-size:clamp(30px,8vw,54px);letter-spacing:.12em;margin:10px 0 5px;text-shadow:0 0 25px #238dcb}.sub{color:var(--muted);font-size:13px}
+.core{width:168px;height:168px;margin:22px auto 15px;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#123b58 0,#0b2035 45%,#07111f 70%);border:1px solid #42caff;box-shadow:0 0 18px #1686c8, inset 0 0 24px #1a83bd55}
+.core:before,.core:after{content:"";position:absolute;border:1px solid #42caff88;border-radius:50%;inset:-9px;animation:spin 12s linear infinite}.core:after{inset:-17px;border-color:#3987c755;border-style:dashed;animation-direction:reverse;animation-duration:22s}@keyframes spin{to{transform:rotate(360deg)}}
+.core span{font-size:39px;color:var(--cyan);text-shadow:0 0 18px var(--cyan)}.core.listening{box-shadow:0 0 35px #28cfff, inset 0 0 35px #1a83bd99}
+.clock{font-size:28px;font-variant-numeric:tabular-nums;letter-spacing:.08em}.date{color:var(--muted);font-size:12px;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:linear-gradient(145deg,#0d2031dd,#081421ee);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 8px 25px #0003}.wide{grid-column:1/-1}.label{font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}.value{font-size:24px;margin-top:10px;color:var(--cyan)}.small{font-size:12px;color:var(--muted);margin-top:5px}
+button{border:1px solid #328fbe;background:linear-gradient(135deg,#123e5d,#10253b);color:var(--white);border-radius:11px;padding:12px 14px;font-weight:650;cursor:pointer}button:active{transform:scale(.98)}.primary{background:linear-gradient(135deg,#087eae,#1456a1);border-color:#5ad8ff}.controls{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:15px 0}
+input,textarea{width:100%;background:#06111d;border:1px solid var(--line);border-radius:10px;color:var(--white);padding:12px;font:inherit;outline:none}textarea{min-height:76px;resize:vertical}.chatlog{height:190px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin:12px 0}.msg{padding:10px 12px;border-radius:12px;background:#10263a;font-size:13px;line-height:1.45;max-width:90%;white-space:pre-wrap}.user{align-self:flex-end;background:#123d60}.row{display:flex;gap:8px}.row input{flex:1;min-width:0}.task{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #183148;font-size:13px}.task:last-child{border:0}.task input{width:auto}.muted{color:var(--muted)}.foot{text-align:center;color:#617d93;font-size:11px;margin-top:22px;line-height:1.6}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.wide{grid-column:span 2}.hero{padding-top:36px}}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><div class="brand">STARK-INSPIRED PERSONAL SYSTEM</div><div class="status">● INTERFACE ONLINE</div></div>
+ <section class="hero">
+  <div class="eyebrow">PERSONAL COMMAND CENTRE</div><h1>J.A.R.V.I.S.</h1><div class="sub">Just A Rather Very Intelligent System</div>
+  <div class="core" id="core"><span>✧</span></div>
+  <div class="clock" id="clock">--:--:--</div><div class="date" id="date"></div>
+  <div class="controls"><button class="primary" id="voice">◉ Talk to JARVIS</button><button id="brief">▶ Daily briefing</button></div>
+  <div class="small" id="voiceStatus">Voice features depend on your browser and device permissions.</div>
+ </section>
+ <section class="grid">
+  <div class="card"><div class="label">Weather</div><div class="value" id="weather">—</div><div class="small" id="weatherNote">Tap to check local weather</div><button style="margin-top:12px" id="weatherBtn">Get weather</button></div>
+  <div class="card"><div class="label">Battery</div><div class="value" id="battery">—</div><div class="small" id="batteryNote">Browser support varies</div><button style="margin-top:12px" id="batteryBtn">Check battery</button></div>
+  <div class="card"><div class="label">System</div><div class="value" style="font-size:18px">READY</div><div class="small">Web interface active</div></div>
+  <div class="card"><div class="label">Focus</div><div class="value" style="font-size:18px">STUDY</div><div class="small">Use your iPhone Focus shortcut for device-level control</div></div>
+  <div class="card wide">
+   <div class="label">AI Communication</div><div class="chatlog" id="chatlog"><div class="msg">Good day, Sir. JARVIS interface is online. This preview can speak responses; connecting a real AI requires a secure backend.</div></div>
+   <div class="row"><input id="chatInput" placeholder="Enter a command or question…" autocomplete="off"><button class="primary" id="send">Send</button></div>
+   <div class="small">Demo mode: this page does not yet connect to a private AI account or API.</div>
+  </div>
+  <div class="card wide">
+   <div class="label">Tasks & reminders</div><div class="row" style="margin:12px 0"><input id="taskInput" placeholder="Add a task…"><button id="addTask">Add</button></div><div id="tasks"></div>
+   <div class="small">Tasks are stored in this browser on this device. They are not iPhone Reminders notifications.</div>
+  </div>
+ </section>
+ <div class="foot">JARVIS WEB PROTOTYPE · No background listening · No access to private phone data without browser support and permission.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function tick(){const d=new Date();$('clock').textContent=d.toLocaleTimeString();$('date').textContent=d.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});}
+tick();setInterval(tick,1000);
+function speak(t){if(!('speechSynthesis'in window)){ $('voiceStatus').textContent='Speech output is not supported in this browser.';return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.94;u.pitch=.9;speechSynthesis.speak(u);}
+$('brief').onclick=()=>{const t=`Good day, Sir. JARVIS is online. Today is ${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}. ${$('weather').textContent==='—'?'Weather has not been checked.':'Current weather: '+$('weather').textContent+'.'} ${$('battery').textContent==='—'?'Battery status is unavailable.':'Battery level: '+$('battery').textContent+'.'}`;speak(t);$('voiceStatus').textContent='Daily briefing started.';};
+$('batteryBtn').onclick=async()=>{if(navigator.getBattery){try{const b=await navigator.getBattery();$('battery').textContent=Math.round(b.level*100)+'%';$('batteryNote').textContent=b.charging?'Charging':'Not charging';}catch(e){$('batteryNote').textContent='Battery access was blocked.';}}else{$('batteryNote').textContent='iPhone Safari does not expose battery level to websites. Use your Shortcuts battery action.';}};
+$('weatherBtn').onclick=()=>{if(!navigator.geolocation){$('weatherNote').textContent='Location is unavailable in this browser.';return;}$('weatherNote').textContent='Requesting location permission…';navigator.geolocation.getCurrentPosition(async p=>{try{const {latitude,longitude}=p.coords;const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code&temperature_unit=celsius`);const j=await r.json();const code=j.current.weather_code;const names={0:'Clear',1:'Mainly clear',2:'Partly cloudy',3:'Cloudy',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',61:'Rain',63:'Rain',65:'Heavy rain',71:'Snow',80:'Showers',95:'Thunderstorm'};$('weather').textContent=Math.round(j.current.temperature_2m)+'°C · '+(names[code]||'Current conditions');$('weatherNote').textContent='Live weather · Open-Meteo';}catch(e){$('weatherNote').textContent='Could not retrieve weather. Check your connection.';}},()=>{$('weatherNote').textContent='Location permission was not granted.';});};
+const storeKey='jarvis_tasks_v1';let tasks=JSON.parse(localStorage.getItem(storeKey)||'[]');
+function renderTasks(){ $('tasks').innerHTML='';tasks.forEach((t,i)=>{const d=document.createElement('div');d.className='task';const c=document.createElement('input');c.type='checkbox';c.checked=t.done;c.onchange=()=>{tasks[i].done=c.checked;save();};const s=document.createElement('span');s.textContent=t.text;s.style.flex='1';if(t.done)s.style.textDecoration='line-through';const x=document.createElement('button');x.textContent='×';x.onclick=()=>{tasks.splice(i,1);save();};d.append(c,s,x);$('tasks').append(d);});}
+function save(){localStorage.setItem(storeKey,JSON.stringify(tasks));renderTasks();}
+$('addTask').onclick=()=>{const v=$('taskInput').value.trim();if(v){tasks.push({text:v,done:false});$('taskInput').value='';save();}};$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('addTask').click();});renderTasks();
+function reply(text,cls){const d=document.createElement('div');d.className='msg '+(cls||'');d.textContent=text;$('chatlog').append(d);$('chatlog').scrollTop=$('chatlog').scrollHeight;}
+function send(){const q=$('chatInput').value.trim();if(!q)return;reply(q,'user');$('chatInput').value='';const a='I can handle basic dashboard actions in this prototype. For general questions and real AI conversations, connect a secure AI backend. You can also use the ChatGPT app for full AI assistance.';reply(a);speak(a);}
+$('send').onclick=send;$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+$('voice').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('voiceStatus').textContent='Voice input is not supported in this browser. Try the ChatGPT app voice mode.';return;}const r=new SR();r.lang='en-US';r.onstart=()=>{$('core').classList.add('listening');$('voiceStatus').textContent='Listening…';};r.onend=()=>{$('core').classList.remove('listening');};r.onerror=()=>{$('voiceStatus').textContent='Microphone unavailable or permission denied.';};r.onresult=e=>{$('chatInput').value=e.results[0][0].transcript;send();$('voiceStatus').textContent='Voice command received.';};r.start();};
+</script>
+</body></html>
